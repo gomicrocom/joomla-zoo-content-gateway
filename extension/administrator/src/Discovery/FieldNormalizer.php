@@ -15,7 +15,7 @@ final class FieldNormalizer
         'itemprevnext', 'rating', 'socialbuttons', 'socialbookmarks', 'googlemaps'];
 
     /** Only allowlisted, logical metadata; no descriptions, defaults, paths or raw settings. */
-    public function normalize(string $id, array $config, array $allowedApps, int $depth = 0): array
+    public function normalize(string $id, array $config, array $allowedApps, int $depth = 0, ?int $sourceApp = null): array
     {
         if ($depth > 8) {
             throw new \UnexpectedValueException('Element nesting limit exceeded');
@@ -56,21 +56,41 @@ final class FieldNormalizer
                 if (!is_array($child)) {
                     throw new \UnexpectedValueException('Invalid group child');
                 }
-                $result['children'][] = $this->normalize((string) $childId, $child, $allowedApps, $depth + 1);
+                $result['children'][] = $this->normalize((string) $childId, $child, $allowedApps, $depth + 1, $sourceApp);
             }
         }
         if (in_array($kind, ['relateditems', 'relatedcategories'], true)) {
-            $target = filter_var($config['app_id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
-            $authorizedTarget = $target !== false && in_array($target, $allowedApps, true);
-            // No default target inference or disclosure of an inaccessible application's settings.
-            $targets = $authorizedTarget && is_array($config['selectable_types'] ?? null)
-                ? array_values(array_filter($config['selectable_types'], static fn ($v) => is_string($v) && $v !== ''))
-                : null;
+            $rawTarget = $config['app_id'] ?? null;
+            // Native selectors use the current application for an empty item target;
+            // category selection and validation are scoped to the source application.
+            $useContext = $kind === 'relatedcategories' || in_array($rawTarget, [null, '', 0, '0'], true);
+            $target = $useContext ? $sourceApp : (
+                is_int($rawTarget) || is_string($rawTarget)
+                    ? filter_var($rawTarget, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]])
+                    : false
+            );
+            $authorizedTarget = is_int($target) && $target > 0 && in_array($target, $allowedApps, true);
+            $targets = null;
+            if ($authorizedTarget && $kind === 'relateditems') {
+                $configuredTypes = $config['selectable_types'] ?? [];
+                // Empty options mean no explicit type restriction. Malformed lists are unknown.
+                if ($configuredTypes === '') {
+                    $configuredTypes = [];
+                }
+                if (is_array($configuredTypes)) {
+                    $valid = array_filter($configuredTypes, static fn ($v) => is_string($v) && $v !== '');
+                    if (count($valid) === count($configuredTypes)) {
+                        $targets = array_values(array_unique($valid));
+                    }
+                }
+            }
+            $result['multiple'] = $kind === 'relateditems' ? true
+                : self::flag($config['multiselect'] ?? '0');
             $result['relation'] = [
                 'kind' => $kind === 'relateditems' ? 'item' : 'category',
                 'target_application_id' => $authorizedTarget ? $target : null,
                 'selectable_types' => $targets,
-                'target_status' => $authorizedTarget ? 'configured' : 'unresolved',
+                'target_status' => $authorizedTarget ? ($useContext ? 'context_default' : 'configured') : 'unresolved',
             ];
         }
         if (in_array($kind, ['image', 'gallery', 'media', 'download'], true)) {
