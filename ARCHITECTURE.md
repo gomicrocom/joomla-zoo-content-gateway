@@ -26,6 +26,8 @@ Prefer supported Joomla and ZOO APIs. Where necessary, read only specific truste
 
 ## Profiles and packages
 
+The profile lifecycle starts with inactive, administrator-managed drafts. The first preview stores only a unique name, optional description, explicit operation intents, schema version, empty scopes, optimistic revision and last editor/time in a component-owned table. It provides no credential, effective scope, activation or authorization evaluator. Future allowlists and import mapping are distinct from operation intent. A schema change never expands a scope automatically.
+
 A versioned profile maps logical fields to actual ZOO elements, category/identity rules, relation target scopes and administrator-approved media destinations. Profiles are installation configuration, never implicitly changed by an incoming package. Schema fingerprints prevent writes against stale mappings.
 
 A package contains a manifest, structured items and uploaded media references, with content digests (SHA-256). Identity uses a scoped stable alias or external ID, with ambiguity rejected. Distinguish omitted fields from explicit clearing. New items default to unpublished; updates require authorization and a matching version/precondition. Missing categories and relations fail by default rather than creating them implicitly.

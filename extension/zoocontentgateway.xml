@@ -2,15 +2,25 @@
 <extension type="component" method="upgrade">
     <name>COM_ZOOCONTENTGATEWAY</name>
     <element>com_zoocontentgateway</element>
-    <version>0.1.0-dev.2</version>
+    <version>0.2.0-dev.1</version>
     <description>COM_ZOOCONTENTGATEWAY_XML_DESCRIPTION</description>
     <license>GPL-3.0-or-later</license>
     <namespace path="src">Gomicrocom\Component\Zoocontentgateway</namespace>
+    <install>
+        <sql><file driver="mysql" charset="utf8">sql/install.mysql.utf8.sql</file></sql>
+    </install>
+    <uninstall>
+        <sql><file driver="mysql" charset="utf8">sql/uninstall.mysql.utf8.sql</file></sql>
+    </uninstall>
+    <update>
+        <schemas><schemapath type="mysql">sql/updates/mysql</schemapath></schemas>
+    </update>
     <administration>
         <menu>COM_ZOOCONTENTGATEWAY</menu>
         <files folder="administrator">
             <filename>access.xml</filename>
             <folder>services</folder>
+            <folder>sql</folder>
             <folder>src</folder>
             <folder>tmpl</folder>
         </files>
