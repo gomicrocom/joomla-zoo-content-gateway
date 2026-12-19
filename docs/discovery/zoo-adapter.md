@@ -29,3 +29,7 @@ Schema validation is structural, not authorization. The adapter must separately 
 ## Verification remaining
 
 Confirm administrator bootstrap and extension compatibility, data-object access shape, category access restrictions, core configuration event effects, relation default behavior, requiredness, media limit units, and install/upgrade/uninstall. No working Joomla component or production integration is claimed by this document. First implementation must focus on local administrator access only; no content writes, public routing or external requests.
+
+## Relation selector semantics (dev.2)
+
+Source inspection confirms that an empty related-item application selection uses the source type's application; related-category selection and submission validation use the source application. Item selection accepts multiple IDs; category selection uses `multiselect` (default false). Explicit allowed target IDs and context defaults are separate statuses. Unknown or unauthorized targets remain unresolved, and an explicit unauthorized target never falls back to the source. An empty type list means no explicit type restriction, not permission to relate arbitrary items. The native item submission validator checks types but does not independently enforce the target application in the inspected method; the future importer must enforce application, type, ACL and concrete item identity itself. Item and category values are lists under `item` and `category` respectively; persistence must still be verified separately. No vendor code or production configuration is included.
