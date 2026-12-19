@@ -286,13 +286,16 @@
                 "minLength": 1
               }
             }
-          ]
+          ],
+          "description": "For item relations, an empty array means no explicit type restriction in the selector; null means unknown, inaccessible or not applicable."
         },
         "target_status": {
           "enum": [
             "configured",
+            "context_default",
             "unresolved"
-          ]
+          ],
+          "description": "Explicit configured application, source application from verified native selector defaults, or unknown/unauthorized target. This describes selection metadata, not authorization to write."
         }
       },
       "required": [
