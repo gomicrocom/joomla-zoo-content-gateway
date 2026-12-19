@@ -1,0 +1,21 @@
+# First reference installation test — 0.1.0-dev.1
+
+Date: 2026-12-19
+
+## Observed results
+
+- The administrator installed and opened the component in the reference Joomla 6.2.2 installation; the German UI and application list rendered.
+- The administrator successfully downloaded a JSON discovery document.
+- The exported document validated without errors against the checked-in Draft 2020-12 JSON schema.
+- Comparing it with the corresponding private type-definition archive: six application instances, nine scoped types, 267 top-level fields. Every configured field identifier and kind was present; no additional fields or duplicate field IDs within a type. Display labels matched, and all ten select fields retained their option labels and values.
+- The export includes 554 categories. Category IDs were unique within each application, every non-null parent resolved within the application, and no parent cycle was found. Category completeness has not yet been checked against an independent live database count.
+- All 90 content-field repeatability and multiplicity checks matched the supplied metadata (90 checks each).
+- Twelve relation definitions were detected: one explicit authorized target, eleven unresolved. Six unresolved relations have configured type hints, but the current adapter deliberately suppresses them without a verified target application. Verify ZOO's default target behavior before resolving them.
+- Twenty media definitions exposed configured-hint status only; no approved destination or verified byte limit was inferred.
+- One custom element was flagged unsupported. All other fields are marked partial in this preview. No claim of import or persistence support follows from discovery.
+
+## Outstanding
+
+Verify native relation defaults, media policy and limit semantics. Perform isolated permission-denial, direct frontend/API access attempts, CSRF denial and uninstall/upgrade checks; verify no ZOO content mutations. Verify category completeness independently. Do not enable write permissions or external routing.
+
+No raw export, private field identifiers, category names, paths, or vendor source included here. These are observations from a single test installation, not a general compatibility or security guarantee.
