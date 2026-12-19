@@ -88,7 +88,7 @@ try {
     $deny(['categories'=>['10','12']],'categories');
     $deny(['categories'=>['20']],'categories');
     $deny(['fields'=>['title','other']],'fields');
-    $deny(['fields'=>['unknown']],'fields');
+    $deny(['fields'=>['missing-field']],'fields');
     $deny(['categories'=>[]],'request_shape');
     $deny(['fields'=>[]],'request_shape');
     $deny(['operation'=>'structure.read','categories'=>[],'fields'=>[]],'request_shape');
@@ -117,7 +117,7 @@ try {
     $allow($upload);
     $deny(array_replace($upload,['media_field'=>'photo2']),'media_destination');
     $deny(array_replace($upload,['destination'=>str_repeat('0',64)]),'media_destination');
-    $deny(array_replace($upload,['media_field'=>'unknown']),'media_field');
+    $deny(array_replace($upload,['media_field'=>'missing-field']),'media_field');
     $deny(array_replace($upload,['destination'=>'']),'request_shape');
     $deny($upload,'operation_planned',$noRead);
     $deny(['media_field'=>'photo','destination'=>$dest],'request_shape');
@@ -137,7 +137,7 @@ try {
 
     foreach ([
         ['complete'=>'0'],['operation'=>[]],['target'=>'*'],['revision'=>'0'],['catalog'=>'invalid'],
-        ['fields'=>['title','title']],['categories'=>['10','10']],['categories'=>null],
+        ['fields'=>['title','title']],['fields'=>['unknown']],['media_field'=>'unknown'],['categories'=>['10','10']],['categories'=>null],
         ['relation'=>['x']],['relation_categories'=>['1:10','1:10']],['relation_categories'=>['x']],
         ['destination'=>'images/local'],['active'=>'1'],['effective_access'=>true],
     ] as $invalid) rejects(static fn()=>SimulationRequest::fromForm(array_replace($base,$invalid)));
