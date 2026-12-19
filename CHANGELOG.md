@@ -14,4 +14,6 @@
 
 - 0.2.0-dev.2: add separate app/type scope editor with explicit category/field/relations choices, administrator-specified existing raster-image subdirectories, version-two policy JSON with backward reading of version-one drafts, fingerprint review checks and revision-safe scoped edits. Fix active navigation contrast. No profile activation or ZOO writes. See scope preview for limitations; actual Joomla acceptance pending.
 
+- 0.2.0-dev.3: add a local Super User-only access simulation route and deterministic draft matcher. Check profile revision, discovery catalog and selected metadata fingerprints, explicit operation/app/type/category/field/relation/media scopes, and hypothetical before/after category membership. Report individual refusals and permanently block effective execution. Add synthetic policy and gate tests. No new database schema or ZOO content operations; actual Joomla acceptance pending.
+
 No stable software release has been published.

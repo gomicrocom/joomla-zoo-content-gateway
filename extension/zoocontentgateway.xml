@@ -2,7 +2,7 @@
 <extension type="component" method="upgrade">
     <name>COM_ZOOCONTENTGATEWAY</name>
     <element>com_zoocontentgateway</element>
-    <version>0.2.0-dev.2</version>
+    <version>0.2.0-dev.3</version>
     <description>COM_ZOOCONTENTGATEWAY_XML_DESCRIPTION</description>
     <license>GPL-3.0-or-later</license>
     <namespace path="src">Gomicrocom\Component\Zoocontentgateway</namespace>
