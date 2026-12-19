@@ -26,6 +26,7 @@ namespace Joomla\CMS\Session {
 namespace {
     define('_JEXEC', 1);
     require __DIR__ . '/../extension/administrator/src/Profile/ProfilePage.php';
+    require __DIR__ . '/../extension/administrator/src/Profile/ScopePage.php';
     use Gomicrocom\Component\Zoocontentgateway\Administrator\Profile\ProfilePage;
     use Joomla\CMS\Session\Session;
 
@@ -45,7 +46,8 @@ namespace {
             };
         }
     }
-    $page = new ProfilePage();
+    foreach ([new ProfilePage(), new \Gomicrocom\Component\Zoocontentgateway\Administrator\Profile\ScopePage()] as $page) {
+    Session::$checks = 0;
     $super = new FakeUser(false, true);
     $denied = static function ($app, $user, int $expected) use ($page): void {
         try { $page->render($app, $user); }
@@ -64,5 +66,6 @@ namespace {
     $denied(new FakeApp('DELETE'), $super, 405);
     $denied(new FakeApp('POST'), $super, 403);
     if (Session::$checks !== 1) { throw new \LogicException('Token check missing'); }
-    echo "Profile page denial tests passed\n";
+    }
+    echo "Profile and scope page denial tests passed\n";
 }

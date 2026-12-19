@@ -3,7 +3,7 @@
 namespace Gomicrocom\Component\Zoocontentgateway\Administrator\Profile;
 
 /**
- * Version-one draft intent only. There is deliberately no authorization or activation API.
+ * Versioned draft intent and explicit scopes only. There is deliberately no authorization or activation API.
  */
 final class ProfileDraft
 {
@@ -17,7 +17,8 @@ final class ProfileDraft
         public readonly int $revision,
         public readonly string $name,
         public readonly string $description,
-        public readonly array $operations
+        public readonly array $operations,
+        public readonly array $scopes = []
     ) {}
 
     public static function blank(): self
@@ -84,24 +85,70 @@ final class ProfileDraft
         return array_values(array_intersect(self::OPERATIONS, $seen));
     }
 
-    public function policyJson(): string
+    public function withScopes(array $scopes): self
     {
-        return json_encode([
-            'schema_version' => 1,
-            'state' => 'draft',
-            'operation_intents' => $this->operations,
-            'scopes' => [],
-        ], JSON_THROW_ON_ERROR);
+        if (!array_is_list($scopes) || count($scopes) > ScopeDraft::MAX_SCOPES) {
+            throw new \InvalidArgumentException('Too many scopes');
+        }
+        $byKey = [];
+        foreach ($scopes as $scope) {
+            if (!($scope instanceof ScopeDraft) || isset($byKey[$scope->key()])) {
+                throw new \InvalidArgumentException('Invalid or duplicate scope');
+            }
+            $byKey[$scope->key()] = $scope;
+        }
+        ksort($byKey, SORT_STRING);
+        return new self($this->id, $this->revision, $this->name, $this->description, $this->operations, array_values($byKey));
     }
 
-    /** Reject malformed, unknown or unexpectedly activated stored policies. */
+    public function scope(string $key): ?ScopeDraft
+    {
+        foreach ($this->scopes as $scope) {
+            if ($scope->key() === $key) {
+                return $scope;
+            }
+        }
+        return null;
+    }
+
+    public function replaceScope(string $key, ?ScopeDraft $replacement): self
+    {
+        ScopeDraft::target($key);
+        if ($replacement !== null && $replacement->key() !== $key) {
+            throw new \InvalidArgumentException('Scope target mismatch');
+        }
+        $scopes = array_values(array_filter($this->scopes, static fn ($s) => $s->key() !== $key));
+        if ($replacement !== null) {
+            $scopes[] = $replacement;
+        }
+        return $this->withScopes($scopes);
+    }
+
+    public function policyJson(): string
+    {
+        $json = json_encode([
+            'schema_version' => 2,
+            'state' => 'draft',
+            'operation_intents' => $this->operations,
+            'scopes' => array_map(static fn (ScopeDraft $scope) => $scope->toArray(), $this->scopes),
+        ], JSON_THROW_ON_ERROR);
+        // Existing database column is TEXT. Refuse oversized policies without truncation.
+        if (strlen($json) > 60000) {
+            throw new \InvalidArgumentException('Profile exceeds storage limit');
+        }
+        return $json;
+    }
+
+    /** Accept version-one empty drafts without migration writes; reject all other unknown shapes. */
     public static function fromRow(array $row): self
     {
-        $policy = json_decode($row['policy_json'], false, 16, JSON_THROW_ON_ERROR);
+        $policy = json_decode($row['policy_json'], false, 32, JSON_THROW_ON_ERROR);
         if (!($policy instanceof \stdClass) || count(get_object_vars($policy)) !== 4
-            || ($policy->schema_version ?? null) !== 1
+            || !in_array($policy->schema_version ?? null, [1, 2], true)
             || ($policy->state ?? null) !== 'draft'
-            || ($policy->scopes ?? null) !== []
+            || !is_array($policy->scopes ?? null) || !array_is_list($policy->scopes)
+            || count($policy->scopes) > ScopeDraft::MAX_SCOPES
+            || ($policy->schema_version === 1 && $policy->scopes !== [])
             || !property_exists($policy, 'operation_intents')) {
             throw new \UnexpectedValueException('Unsupported stored profile');
         }
@@ -115,6 +162,6 @@ final class ProfileDraft
         if ($draft->id === 0 || $draft->revision === 0) {
             throw new \UnexpectedValueException('Invalid stored identity');
         }
-        return $draft;
+        return $draft->withScopes(array_map([ScopeDraft::class, 'fromStored'], $policy->scopes));
     }
 }

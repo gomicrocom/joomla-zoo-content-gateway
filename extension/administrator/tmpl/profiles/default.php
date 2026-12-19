@@ -4,6 +4,7 @@ defined('_JEXEC') or die;
 
 use Gomicrocom\Component\Zoocontentgateway\Administrator\Profile\ProfileDraft;
 use Gomicrocom\Component\Zoocontentgateway\Administrator\Profile\ProfilePage;
+use Gomicrocom\Component\Zoocontentgateway\Administrator\Profile\ScopePage;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 
@@ -16,7 +17,7 @@ $storageError = $error === 'COM_ZOOCONTENTGATEWAY_PROFILE_STORAGE_ERROR';
     <h1><?= $t('PROFILES') ?></h1>
     <nav aria-label="<?= $t('NAVIGATION') ?>" class="mb-3 d-flex flex-wrap gap-2">
         <a class="btn btn-outline-secondary" href="index.php?option=com_zoocontentgateway"><?= $t('DISCOVERY') ?></a>
-        <a class="btn btn-outline-primary" aria-current="page" href="<?= $escape($url) ?>"><?= $t('PROFILES') ?></a>
+        <a class="btn btn-primary" aria-current="page" href="<?= $escape($url) ?>"><?= $t('PROFILES') ?></a>
     </nav>
     <div class="alert alert-info"><?= $t('PROFILE_PREVIEW') ?></div>
     <?php if ($error !== null): ?>
@@ -47,6 +48,9 @@ $storageError = $error === 'COM_ZOOCONTENTGATEWAY_PROFILE_STORAGE_ERROR';
                     <?php endforeach; ?>
                 </fieldset>
                 <p class="small"><?= $t('PROFILE_SCOPE_PENDING') ?></p>
+                <?php if ($draft->id > 0): ?>
+                    <p><a href="<?= $escape(ScopePage::profileUrl($draft->id)) ?>"><?= $t('SCOPE_CONFIGURE') ?></a></p>
+                <?php endif; ?>
                 <button type="submit" class="btn btn-primary"><?= $t('PROFILE_SAVE') ?></button>
                 <a href="<?= $escape($url) ?>" class="btn btn-outline-secondary"><?= $t('PROFILE_CANCEL') ?></a>
                 <?= HTMLHelper::_('form.token') ?>
@@ -65,6 +69,7 @@ $storageError = $error === 'COM_ZOOCONTENTGATEWAY_PROFILE_STORAGE_ERROR';
                         <th scope="col"><?= $t('PROFILE_NAME') ?></th>
                         <th scope="col"><?= $t('PROFILE_STATE') ?></th>
                         <th scope="col"><?= $t('PROFILE_INTENTS') ?></th>
+                        <th scope="col"><?= $t('SCOPES') ?></th>
                         <th scope="col"><?= $t('PROFILE_REVISION') ?></th>
                     </tr></thead>
                     <tbody>
@@ -78,6 +83,7 @@ $storageError = $error === 'COM_ZOOCONTENTGATEWAY_PROFILE_STORAGE_ERROR';
                             </td>
                             <td><?= $t('PROFILE_DRAFT') ?></td>
                             <td><?= count($profile->operations) ?></td>
+                            <td><a href="<?= $escape(ScopePage::profileUrl($profile->id)) ?>"><?= $t('SCOPE_CONFIGURE') ?> (<?= count($profile->scopes) ?>)</a></td>
                             <td><?= $profile->revision ?></td>
                         </tr>
                     <?php endforeach; ?>

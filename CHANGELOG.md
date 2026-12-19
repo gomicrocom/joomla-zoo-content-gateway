@@ -12,4 +12,6 @@
 
 - 0.2.0-dev.1: add an administrator-only profile draft list/editor in English and German, six explicit planned operation flags (no delete), strict draft validation, versioned profile storage in a component-owned MySQL/MariaDB table, and optimistic revision checks. Add install/update/uninstall SQL for that table only. No active scopes, actual authorization, public API, credentials, ZOO writes or media operations. Isolated Joomla runtime acceptance is pending.
 
+- 0.2.0-dev.2: add separate app/type scope editor with explicit category/field/relations choices, administrator-specified existing raster-image subdirectories, version-two policy JSON with backward reading of version-one drafts, fingerprint review checks and revision-safe scoped edits. Fix active navigation contrast. No profile activation or ZOO writes. See scope preview for limitations; actual Joomla acceptance pending.
+
 No stable software release has been published.
