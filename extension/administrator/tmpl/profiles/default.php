@@ -7,6 +7,7 @@ use Gomicrocom\Component\Zoocontentgateway\Administrator\Profile\ProfilePage;
 use Gomicrocom\Component\Zoocontentgateway\Administrator\Profile\ScopePage;
 use Gomicrocom\Component\Zoocontentgateway\Administrator\Simulation\SimulationPage;
 use Joomla\CMS\HTML\HTMLHelper;
+use Gomicrocom\Component\Zoocontentgateway\Administrator\Connection\ClientPreviewPage;
 use Joomla\CMS\Language\Text;
 
 $escape = static fn ($v): string => htmlspecialchars((string) $v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -87,7 +88,7 @@ $storageError = $error === 'COM_ZOOCONTENTGATEWAY_PROFILE_STORAGE_ERROR';
                             <td><?= count($profile->operations) ?></td>
                             <td><a href="<?= $escape(ScopePage::profileUrl($profile->id)) ?>"><?= $t('SCOPE_CONFIGURE') ?> (<?= count($profile->scopes) ?>)</a></td>
                             <td><?= $profile->revision ?></td>
-                            <td><a class="btn btn-sm btn-secondary" href="<?= $escape(SimulationPage::profileUrl($profile->id)) ?>"><?= $t('SIMULATION') ?></a></td>
+                            <td><a class="btn btn-sm btn-secondary" href="<?= $escape(SimulationPage::profileUrl($profile->id)) ?>"><?= $t('SIMULATION') ?></a> <a class="btn btn-sm btn-secondary" href="<?= $escape(ClientPreviewPage::profileUrl($profile->id)) ?>"><?= $t('CLIENT_PREVIEW') ?></a></td>
                         </tr>
                     <?php endforeach; ?>
                     </tbody>

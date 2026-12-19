@@ -22,13 +22,18 @@ Introduce a separate authorization profile milestone before any content import.
 - 0.2.0-dev.1: administrator-only inactive profile drafts, explicit operation intents, versioned storage, create/list/edit, deny-effective-by-default. No credentials or activation.
 - 0.2.0-dev.2: explicit allowlists selected from discovery for applications, types, categories, fields, relations and administrator-approved media destination identifiers. New discoveries never expand existing scopes.
 - 0.2.0-dev.3: deterministic fail-closed policy evaluation and simulation; test missing, stale, unknown and cross-scope inputs. No content writes.
+- 0.2.0-dev.4: local prospective client schema projection, explicit disclosure tests and usability diagnostics.
 - 0.2.0: isolated install/update/uninstall, permission-denial, validation, persistence and data-integrity acceptance tests. No external endpoint. Activation is gated on verified enforcement and later authentication.
 
-## 0.3.0 — Universal Import Engine
+## Proposed 0.3.0 — First authenticated structure access
+
+After isolated acceptance, introduce a disabled-by-default, explicitly approved read-only connection and a narrowly scoped metadata interface. No item access or content mutation. See [first connection design](docs/connection/first-connection.md). Verify identity, profile binding, revocation, expiry, audit, rate limits and actual client compatibility.
+
+## Proposed 0.4.0 — Universal Import Engine and Secure Content API
 
 Versioned import profiles and packages; element adapters; preflight; explicit create/update semantics; duplicate detection; relation resolution; media staging and recovery; machine-readable reports. First end-to-end recipe test: filled baked apple (Gefüllter Ofenapfel), using verified quantities and an original image. Test only in an isolated copy until approved.
 
-## 0.4.0 — Secure Content API
+### Secure Content API extension
 
 Narrow typed operations, per-object/field/category authorization, scoped revocable credentials, replay protection, rate limits, audit trail, approval policy and independent execution validation. No generic filesystem, SQL or command access.
 

@@ -5,9 +5,12 @@ declare(strict_types=1);
 foreach (['ProfileDraft','MediaDestination','ScopeDraft','ScopeCatalog'] as $class) {
     require __DIR__ . '/../extension/administrator/src/Profile/' . $class . '.php';
 }
-foreach (['SimulationRequest','SimulationReport','PolicySimulator'] as $class) {
+foreach (['SimulationRequest','SimulationReport','PolicySimulator','SimulationDetails'] as $class) {
     require __DIR__ . '/../extension/administrator/src/Simulation/' . $class . '.php';
 }
+require __DIR__ . '/../extension/administrator/src/Connection/ClientSchemaPreview.php';
+use Gomicrocom\Component\Zoocontentgateway\Administrator\Connection\ClientSchemaPreview;
+use Gomicrocom\Component\Zoocontentgateway\Administrator\Simulation\SimulationDetails;
 use Gomicrocom\Component\Zoocontentgateway\Administrator\Profile\ProfileDraft;
 use Gomicrocom\Component\Zoocontentgateway\Administrator\Profile\ScopeCatalog;
 use Gomicrocom\Component\Zoocontentgateway\Administrator\Simulation\SimulationRequest;
@@ -142,6 +145,42 @@ try {
         ['destination'=>'images/local'],['active'=>'1'],['effective_access'=>true],
     ] as $invalid) rejects(static fn()=>SimulationRequest::fromForm(array_replace($base,$invalid)));
     check(!(new SimulationReport(['unknown'=>null]))->draftMatch,'Unknown check cannot pass');
+    // The preview is an independently whitelisted document, not a filtered full discovery dump.
+    $preview = new ClientSchemaPreview();
+    $result = $preview->build($profile, $catalog, $root);
+    check($result['preview'] === true && $result['effective_access'] === false
+        && $result['operation'] === 'structure.read', 'Preview cannot express an effective grant');
+    check(count($result['scopes']) === 2, 'Only explicit scope pairs');
+    $src = $result['scopes'][0];
+    check(array_column($src['categories'],'id') === [10,11], 'Only selected categories');
+    check(array_column($src['fields'],'id') === ['body','photo','photo2','title'], 'Only selected fields');
+    check(count($src['relations']) === 2, 'Only independently scoped and selected relation targets');
+    check(array_column($src['relations'],'target_category_id') === [10], 'Only selected category relation');
+    $serialized = json_encode($result, JSON_THROW_ON_ERROR);
+    foreach (['images/local','destination_id','fingerprint','definition_group','Category 12','Category 21',
+        'content.create','content.update','media.upload','"other"','"options"'] as $forbidden) {
+        check(!str_contains($serialized,$forbidden), 'Preview leaks ' . $forbidden);
+    }
+    rejects(static fn()=> $preview->build($noRead,$catalog,$root));
+    try { $preview->build($profile,new ScopeCatalog($changed),$root); throw new RuntimeException('Stale preview granted'); }
+    catch (UnexpectedValueException $e) {}
+    // Child can be selected without disclosing the unselected ancestor.
+    $nested = $doc;
+    $nested['applications'][0]['categories'][0]['parent_id'] = 12;
+    $nestedCat = new ScopeCatalog($nested);
+    $nestedScope = $nestedCat->create($key,$nestedCat->choices($key),['10'],['title'],[],[],$root);
+    $nestedPreview = $preview->build($profile->withScopes([$nestedScope]),$nestedCat,$root);
+    check($nestedPreview['scopes'][0]['categories'][0]['parent_id'] === null
+        && !str_contains(json_encode($nestedPreview),'Category 12'), 'Unselected ancestor leaked');
+    $badReq = SimulationRequest::fromForm(array_replace($base,['categories'=>['12'],'fields'=>['other']]));
+    $badReport = $sim->evaluate($profile,$catalog,$badReq,$root);
+    $diagnostics = (new SimulationDetails())->describe($badReq,$badReport,$profile,$catalog,$catalog->choices($key));
+    check(($diagnostics['categories'] ?? []) === ['Category 12'] && ($diagnostics['fields'] ?? []) === ['other'],
+        'Concrete denial diagnostics missing');
+    $badRel = SimulationRequest::fromForm(array_replace($base,['relation'=>'related:2:item:target','relation_categories'=>['2:21']]));
+    $badRelReport = $sim->evaluate($profile,$catalog,$badRel,$root);
+    check((new SimulationDetails())->describe($badRel,$badRelReport,$profile,$catalog,$catalog->choices($key))['relation_target_categories'] === ['Category 21'],
+        'Target category diagnostic missing');
     rmdir($root . '/images/local');
     $deny($upload,'scope_current');
 } finally {
@@ -149,4 +188,4 @@ try {
     rmdir($root . '/images');
     rmdir($root);
 }
-echo "Policy simulation tests passed\n";
+echo "Policy simulation, diagnosis and client structure preview tests passed\n";

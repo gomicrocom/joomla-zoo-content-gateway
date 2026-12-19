@@ -7,6 +7,7 @@ use Gomicrocom\Component\Zoocontentgateway\Administrator\Profile\ScopePage;
 use Gomicrocom\Component\Zoocontentgateway\Administrator\Simulation\SimulationPage;
 use Gomicrocom\Component\Zoocontentgateway\Administrator\Simulation\SimulationRequest;
 use Joomla\CMS\HTML\HTMLHelper;
+use Gomicrocom\Component\Zoocontentgateway\Administrator\Connection\ClientPreviewPage;
 use Joomla\CMS\Language\Text;
 
 $escape = static fn ($v): string => htmlspecialchars((string)$v,ENT_QUOTES | ENT_SUBSTITUTE,'UTF-8');
@@ -26,6 +27,7 @@ $isMedia = $operation === 'media.upload';
     <nav aria-label="<?= $t('NAVIGATION') ?>" class="mb-3 d-flex flex-wrap gap-2">
         <a class="btn btn-secondary" href="<?= $escape(ProfilePage::URL) ?>"><?= $t('PROFILES') ?></a>
         <a class="btn btn-secondary" href="<?= $escape(ScopePage::profileUrl($profile->id)) ?>"><?= $t('SCOPES') ?></a>
+        <a class="btn btn-secondary" href="<?= $escape(ClientPreviewPage::profileUrl($profile->id)) ?>"><?= $t('CLIENT_PREVIEW') ?></a>
     </nav>
     <div class="alert alert-info"><?= $t('SIM_PREVIEW') ?></div>
     <?php if ($report !== null): ?>
@@ -40,7 +42,11 @@ $isMedia = $operation === 'media.upload';
                 <?php foreach ($report->checks as $check => $passed): ?>
                     <tr>
                         <td><?= $t('SIM_CHECK_' . strtoupper($check)) ?></td>
-                        <td><?= $t($passed === true ? 'SIM_PASS' : 'SIM_FAIL') ?></td>
+                        <td><?= $t($passed === true ? 'SIM_PASS' : 'SIM_FAIL') ?>
+                            <?php if (!empty($deniedDetails[$check])): ?>
+                                <ul class="mb-0"><?php foreach ($deniedDetails[$check] as $label): ?><li><?= $escape($label) ?></li><?php endforeach; ?></ul>
+                            <?php endif; ?>
+                        </td>
                     </tr>
                 <?php endforeach; ?>
                 </tbody>
@@ -139,7 +145,11 @@ $isMedia = $operation === 'media.upload';
                                 <?php $i = 0; foreach ($relationCategories as $categoryKey => $label): $i++; ?>
                                     <div class="form-check">
                                         <input class="form-check-input" type="checkbox" id="sim-rel-cat-<?= $i ?>" name="simulation[relation_categories][]" value="<?= $escape($categoryKey) ?>" <?= in_array($categoryKey,$selectedRelationCategories,true) ? 'checked' : '' ?>>
-                                        <label class="form-check-label" for="sim-rel-cat-<?= $i ?>"><?= $escape($label) ?></label>
+                                        <label class="form-check-label" for="sim-rel-cat-<?= $i ?>"><?= $escape($label) ?>
+                                            <?php if (!empty($relationCategoryDraftTypes[$categoryKey])): ?>
+                                                <small>— <?= $t('SIM_IN_DRAFT') ?>: <?= $escape(implode(', ', $relationCategoryDraftTypes[$categoryKey])) ?></small>
+                                            <?php endif; ?>
+                                        </label>
                                     </div>
                                 <?php endforeach; ?>
                             </div>

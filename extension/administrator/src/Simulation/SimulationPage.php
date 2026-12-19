@@ -60,6 +60,8 @@ final class SimulationPage
         $target = $operation = null;
         $choices = $request = $report = $scope = null;
         $relationCategories = [];
+        $relationCategoryDraftTypes = [];
+        $deniedDetails = [];
         $error = null;
 
         try {
@@ -103,20 +105,29 @@ final class SimulationPage
                 $scope = $profile->scope($target);
                 // Display all discovered categories of native item-relation targets for positive and negative dry runs.
                 if (in_array($operation,['content.read','content.create','content.update'],true)) {
-                    $seenTargets = [];
                     foreach (array_keys($choices['relations']) as $token) {
                         [, $relatedApp, $kind, $relatedType] = explode(':',$token);
                         if ($kind !== 'item') continue;
                         $relatedKey = $relatedApp . ':' . $relatedType;
-                        if (isset($seenTargets[$relatedKey])) continue;
-                        $seenTargets[$relatedKey] = true;
+
                         $related = $catalog->choices($relatedKey);
+                        $configuredTarget = $profile->scope($relatedKey);
+                        $targetSelected = in_array($token, $scope?->relations ?? [], true);
+                        // The same app/category can be a target of multiple types. Show approval only for exact types.
                         foreach ($related['categories'] as $categoryId => $category) {
+                            if ($targetSelected && $configuredTarget !== null
+                                && in_array($categoryId, $configuredTarget->categories, true)) {
+                                $relationCategoryDraftTypes[$relatedApp . ':' . $categoryId][$relatedKey] =
+                                    $related['identity'][2];
+                            }
                             $relationCategories[$relatedApp . ':' . $categoryId] =
                                 $related['identity'][0]['label'] . ' — ' . $category['label'];
                         }
                     }
                     asort($relationCategories,SORT_NATURAL | SORT_FLAG_CASE);
+                }
+                if ($request !== null && $scope !== null && $report !== null) {
+                    $deniedDetails = (new SimulationDetails())->describe($request, $report, $profile, $catalog, $choices);
                 }
             } catch (\Throwable $e) {
                 $choices = null;
