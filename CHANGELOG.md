@@ -16,4 +16,6 @@
 
 - 0.2.0-dev.3: add a local Super User-only access simulation route and deterministic draft matcher. Check profile revision, discovery catalog and selected metadata fingerprints, explicit operation/app/type/category/field/relation/media scopes, and hypothetical before/after category membership. Report individual refusals and permanently block effective execution. Add synthetic policy and gate tests. No new database schema or ZOO content operations; actual Joomla acceptance pending.
 
+- 0.2.0-dev.4: local scope-filtered AI structure preview, concrete category/field refusal diagnostics and type-specific relation target category annotations. Still no public route or effective grants. Record reference simulation results and propose staged first authenticated metadata connection.
+
 No stable software release has been published.

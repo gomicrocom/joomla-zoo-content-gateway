@@ -28,6 +28,7 @@ namespace {
     require __DIR__ . '/../extension/administrator/src/Profile/ProfilePage.php';
     require __DIR__ . '/../extension/administrator/src/Profile/ScopePage.php';
     require __DIR__ . '/../extension/administrator/src/Simulation/SimulationPage.php';
+    require __DIR__ . '/../extension/administrator/src/Connection/ClientPreviewPage.php';
     use Gomicrocom\Component\Zoocontentgateway\Administrator\Profile\ProfilePage;
     use Joomla\CMS\Session\Session;
 
@@ -47,7 +48,7 @@ namespace {
             };
         }
     }
-    foreach ([new ProfilePage(), new \Gomicrocom\Component\Zoocontentgateway\Administrator\Profile\ScopePage(), new \Gomicrocom\Component\Zoocontentgateway\Administrator\Simulation\SimulationPage()] as $page) {
+    foreach ([new ProfilePage(), new \Gomicrocom\Component\Zoocontentgateway\Administrator\Profile\ScopePage(), new \Gomicrocom\Component\Zoocontentgateway\Administrator\Simulation\SimulationPage(), new \Gomicrocom\Component\Zoocontentgateway\Administrator\Connection\ClientPreviewPage()] as $page) {
     Session::$checks = 0;
     $super = new FakeUser(false, true);
     $denied = static function ($app, $user, int $expected) use ($page): void {
@@ -65,8 +66,9 @@ namespace {
     $denied(new FakeApp('POST'), new FakeUser(false, true, false), 403);
     if (Session::$checks !== 0) { throw new \LogicException('Token checked before ACL'); }
     $denied(new FakeApp('DELETE'), $super, 405);
-    $denied(new FakeApp('POST'), $super, 403);
-    if (Session::$checks !== 1) { throw new \LogicException('Token check missing'); }
+    $previewOnly = $page instanceof \Gomicrocom\Component\Zoocontentgateway\Administrator\Connection\ClientPreviewPage;
+    $denied(new FakeApp('POST'), $super, $previewOnly ? 405 : 403);
+    if (Session::$checks !== ($previewOnly ? 0 : 1)) { throw new \LogicException('Token check missing'); }
     }
-    echo "Profile, scope and simulation page denial tests passed\n";
+    echo "Profile, scope, simulation and client preview page denial tests passed\n";
 }

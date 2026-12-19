@@ -5,6 +5,7 @@ namespace Gomicrocom\Component\Zoocontentgateway\Administrator\Controller;
 defined('_JEXEC') or die;
 
 use Gomicrocom\Component\Zoocontentgateway\Administrator\Discovery\ZooAdapter;
+use Gomicrocom\Component\Zoocontentgateway\Administrator\Connection\ClientPreviewPage;
 use Gomicrocom\Component\Zoocontentgateway\Administrator\Profile\ProfilePage;
 use Gomicrocom\Component\Zoocontentgateway\Administrator\Profile\ScopePage;
 use Gomicrocom\Component\Zoocontentgateway\Administrator\Simulation\SimulationPage;
@@ -26,6 +27,10 @@ final class DisplayController extends BaseController
         }
         $app->setHeader('Cache-Control', 'private, no-store', true);
         $view = $app->getInput()->get->getCmd('view', '');
+        if ($view === 'clientpreview') {
+            (new ClientPreviewPage())->render($app, $user);
+            return $this;
+        }
         if ($view === 'simulation') {
             (new SimulationPage())->render($app, $user);
             return $this;
