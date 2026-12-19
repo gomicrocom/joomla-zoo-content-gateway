@@ -1,0 +1,117 @@
+{
+  "schema_version": "0.1.0",
+  "applications": [
+    {
+      "id": 1,
+      "label": "Example collection",
+      "alias": "example",
+      "definition_group": "example-definition",
+      "categories": [
+        {
+          "id": 2,
+          "label": "Example category",
+          "alias": "example-category",
+          "parent_id": null,
+          "published": true
+        }
+      ],
+      "types": [
+        {
+          "alias": "entry",
+          "label": "Example entry",
+          "fields": [
+            {
+              "id": "synthetic-title",
+              "label": "Title",
+              "kind": "itemname",
+              "classification": "system",
+              "metadata_status": "partial",
+              "repeatable": null,
+              "multiple": null,
+              "required": null,
+              "options": null,
+              "children": null,
+              "relation": null,
+              "media": null
+            },
+            {
+              "id": "synthetic-select",
+              "label": "Choice",
+              "kind": "select",
+              "classification": "content",
+              "metadata_status": "known",
+              "repeatable": null,
+              "multiple": true,
+              "required": null,
+              "options": [
+                {
+                  "label": "One",
+                  "value": "1"
+                },
+                {
+                  "label": "Two",
+                  "value": "two"
+                }
+              ],
+              "children": null,
+              "relation": null,
+              "media": null
+            },
+            {
+              "id": "synthetic-relation",
+              "label": "Related",
+              "kind": "relateditems",
+              "classification": "content",
+              "metadata_status": "partial",
+              "repeatable": null,
+              "multiple": null,
+              "required": null,
+              "options": null,
+              "children": null,
+              "relation": {
+                "kind": "item",
+                "target_application_id": null,
+                "selectable_types": null,
+                "target_status": "unresolved"
+              },
+              "media": null
+            },
+            {
+              "id": "synthetic-image",
+              "label": "Image",
+              "kind": "image",
+              "classification": "content",
+              "metadata_status": "partial",
+              "repeatable": null,
+              "multiple": null,
+              "required": null,
+              "options": null,
+              "children": null,
+              "relation": null,
+              "media": {
+                "destination_status": "configured_hint",
+                "destination_id": null,
+                "allowed_extensions": null,
+                "max_bytes": null
+              }
+            },
+            {
+              "id": "synthetic-custom",
+              "label": "Custom",
+              "kind": "custom_example",
+              "classification": "unknown",
+              "metadata_status": "unsupported",
+              "repeatable": null,
+              "multiple": null,
+              "required": null,
+              "options": null,
+              "children": null,
+              "relation": null,
+              "media": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
