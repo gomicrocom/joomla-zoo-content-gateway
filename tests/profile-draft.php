@@ -1,6 +1,8 @@
 <?php
 // SPDX-License-Identifier: GPL-3.0-or-later
 require __DIR__ . '/../extension/administrator/src/Profile/ProfileDraft.php';
+require __DIR__ . '/../extension/administrator/src/Profile/ScopeDraft.php';
+require __DIR__ . '/../extension/administrator/src/Profile/MediaDestination.php';
 
 use Gomicrocom\Component\Zoocontentgateway\Administrator\Profile\ProfileDraft;
 
@@ -16,7 +18,7 @@ $form = ['id'=>'0', 'revision'=>'0', 'name'=>' Redaktion – Beispiel ', 'descri
 $draft = ProfileDraft::fromForm($form);
 check($draft->name === 'Redaktion – Beispiel' && $draft->operations === [], 'Empty default');
 check(json_decode($draft->policyJson(), true) === [
-    'schema_version'=>1,'state'=>'draft','operation_intents'=>[],'scopes'=>[],
+    'schema_version'=>2,'state'=>'draft','operation_intents'=>[],'scopes'=>[],
 ], 'Draft must have no active scope');
 $draft = ProfileDraft::fromForm($form + ['operations'=>['content.create','structure.read']]);
 check($draft->operations === ['structure.read','content.create'], 'Canonical operation order');
@@ -42,7 +44,7 @@ $stored = ProfileDraft::fromRow($row);
 check($stored->id===7 && $stored->operations===$draft->operations, 'Storage round trip');
 foreach ([
   '{}',
-  '{"schema_version":2,"state":"draft","operation_intents":[],"scopes":[]}',
+  '{"schema_version":3,"state":"draft","operation_intents":[],"scopes":[]}',
   '{"schema_version":1,"state":"active","operation_intents":[],"scopes":[]}',
   '{"schema_version":1,"state":"draft","operation_intents":[],"scopes":[1]}',
   '{"schema_version":1,"state":"draft","operation_intents":{},"scopes":[]}',
@@ -52,4 +54,7 @@ foreach ([
 ] as $invalidPolicy) {
   rejects(static fn()=>ProfileDraft::fromRow(array_replace($row,['policy_json'=>$invalidPolicy])), 'Accepted invalid stored policy');
 }
+$old = ProfileDraft::fromRow(array_replace($row, ['policy_json'=>'{"schema_version":1,"state":"draft","operation_intents":["content.read"],"scopes":[]}']));
+check($old->scopes === [] && $old->operations === ['content.read'], 'Read legacy version-one draft');
+check(json_decode($old->policyJson(), true)['schema_version'] === 2, 'Upgrade policy lazily');
 echo "Profile draft tests passed\n";

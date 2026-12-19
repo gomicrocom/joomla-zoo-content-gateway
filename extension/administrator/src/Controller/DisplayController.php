@@ -6,6 +6,7 @@ defined('_JEXEC') or die;
 
 use Gomicrocom\Component\Zoocontentgateway\Administrator\Discovery\ZooAdapter;
 use Gomicrocom\Component\Zoocontentgateway\Administrator\Profile\ProfilePage;
+use Gomicrocom\Component\Zoocontentgateway\Administrator\Profile\ScopePage;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Controller\BaseController;
@@ -23,7 +24,12 @@ final class DisplayController extends BaseController
             throw new \RuntimeException(Text::_('JERROR_ALERTNOAUTHOR'), 403);
         }
         $app->setHeader('Cache-Control', 'private, no-store', true);
-        if ($app->getInput()->get->getCmd('view', '') === 'profiles') {
+        $view = $app->getInput()->get->getCmd('view', '');
+        if ($view === 'scopes') {
+            (new ScopePage())->render($app, $user);
+            return $this;
+        }
+        if ($view === 'profiles') {
             (new ProfilePage())->render($app, $user);
             return $this;
         }

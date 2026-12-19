@@ -10,7 +10,7 @@ $escape = static fn ($v): string => htmlspecialchars((string) $v, ENT_QUOTES | E
 <div class="container-fluid">
     <h1><?= $escape(Text::_('COM_ZOOCONTENTGATEWAY')) ?></h1>
     <nav aria-label="<?= $escape(Text::_('COM_ZOOCONTENTGATEWAY_NAVIGATION')) ?>" class="mb-3 d-flex flex-wrap gap-2">
-        <a class="btn btn-outline-primary" aria-current="page" href="index.php?option=com_zoocontentgateway"><?= $escape(Text::_('COM_ZOOCONTENTGATEWAY_DISCOVERY')) ?></a>
+        <a class="btn btn-primary" aria-current="page" href="index.php?option=com_zoocontentgateway"><?= $escape(Text::_('COM_ZOOCONTENTGATEWAY_DISCOVERY')) ?></a>
         <a class="btn btn-outline-secondary" href="index.php?option=com_zoocontentgateway&amp;view=profiles"><?= $escape(Text::_('COM_ZOOCONTENTGATEWAY_PROFILES')) ?></a>
     </nav>
     <div class="alert alert-info"><?= $escape(Text::_('COM_ZOOCONTENTGATEWAY_READ_ONLY')) ?></div>
