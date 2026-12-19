@@ -19,3 +19,9 @@ Date: 2026-12-19
 Verify native relation defaults, media policy and limit semantics. Perform isolated permission-denial, direct frontend/API access attempts, CSRF denial and uninstall/upgrade checks; verify no ZOO content mutations. Verify category completeness independently. Do not enable write permissions or external routing.
 
 No raw export, private field identifiers, category names, paths, or vendor source included here. These are observations from a single test installation, not a general compatibility or security guarantee.
+
+## Second reference export — 0.1.0-dev.2
+
+Date: 2026-12-19. The administrator installed the update and supplied a fresh export. Validation against the revised JSON schema produced zero errors. All six application instances, nine scoped types, 267 top-level fields and 554 categories were preserved. All twelve relation definitions match the corresponding private source configurations and inspected native selector semantics: eleven context-default targets and one explicit target; cardinality and type hints matched expectations. A full document comparison found 41 leaf changes, all confined to relation metadata and cardinality; no other differences. This confirms metadata discovery, not relation import or permission enforcement.
+
+Outstanding acceptance tests: denied administrator access, unauthenticated and frontend/API access, CSRF protection for export, category completeness against an independent count, effective media constraints, install/upgrade/uninstall checks on an isolated copy, and verification of no ZOO-content mutations. The update and successful export are observed; do not claim stable release or complete security testing yet.
