@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="component" method="upgrade">
+    <name>COM_ZOOCONTENTGATEWAY</name>
+    <element>com_zoocontentgateway</element>
+    <version>0.1.0-dev.1</version>
+    <description>COM_ZOOCONTENTGATEWAY_XML_DESCRIPTION</description>
+    <license>GPL-3.0-or-later</license>
+    <namespace path="src">Gomicrocom\Component\Zoocontentgateway</namespace>
+    <administration>
+        <menu>COM_ZOOCONTENTGATEWAY</menu>
+        <files folder="administrator">
+            <filename>access.xml</filename>
+            <folder>services</folder>
+            <folder>src</folder>
+            <folder>tmpl</folder>
+        </files>
+        <languages folder="administrator/language">
+            <language tag="en-GB">en-GB/com_zoocontentgateway.ini</language>
+            <language tag="en-GB">en-GB/com_zoocontentgateway.sys.ini</language>
+            <language tag="de-DE">de-DE/com_zoocontentgateway.ini</language>
+            <language tag="de-DE">de-DE/com_zoocontentgateway.sys.ini</language>
+        </languages>
+    </administration>
+</extension>
