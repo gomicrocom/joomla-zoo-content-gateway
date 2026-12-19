@@ -10,4 +10,6 @@
 
 - 0.1.0-dev.2: resolve native current-application relation selectors, distinguish explicit and context-default targets, preserve allowed type hints and report relation cardinality. Added regression tests for denied and malformed targets. Runtime verification pending.
 
-No software release has been published.
+- 0.2.0-dev.1: add an administrator-only profile draft list/editor in English and German, six explicit planned operation flags (no delete), strict draft validation, versioned profile storage in a component-owned MySQL/MariaDB table, and optimistic revision checks. Add install/update/uninstall SQL for that table only. No active scopes, actual authorization, public API, credentials, ZOO writes or media operations. Isolated Joomla runtime acceptance is pending.
+
+No stable software release has been published.

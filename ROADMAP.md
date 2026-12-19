@@ -15,19 +15,28 @@ First installable Joomla administrator extension; no content writes and no publi
 - Verify discovery against representative recipe, quote, comic and editorial types.
 - No mutation of existing ZOO content, no network access by discovery, and no external endpoint.
 
-## 0.2.0 — Universal Import Engine
+## 0.2.0 — Access Profile Engine
+
+Introduce a separate authorization profile milestone before any content import.
+
+- 0.2.0-dev.1: administrator-only inactive profile drafts, explicit operation intents, versioned storage, create/list/edit, deny-effective-by-default. No credentials or activation.
+- 0.2.0-dev.2: explicit allowlists selected from discovery for applications, types, categories, fields, relations and administrator-approved media destination identifiers. New discoveries never expand existing scopes.
+- 0.2.0-dev.3: deterministic fail-closed policy evaluation and simulation; test missing, stale, unknown and cross-scope inputs. No content writes.
+- 0.2.0: isolated install/update/uninstall, permission-denial, validation, persistence and data-integrity acceptance tests. No external endpoint. Activation is gated on verified enforcement and later authentication.
+
+## 0.3.0 — Universal Import Engine
 
 Versioned import profiles and packages; element adapters; preflight; explicit create/update semantics; duplicate detection; relation resolution; media staging and recovery; machine-readable reports. First end-to-end recipe test: filled baked apple (Gefüllter Ofenapfel), using verified quantities and an original image. Test only in an isolated copy until approved.
 
-## 0.3.0 — Secure Content API
+## 0.4.0 — Secure Content API
 
 Narrow typed operations, per-object/field/category authorization, scoped revocable credentials, replay protection, rate limits, audit trail, approval policy and independent execution validation. No generic filesystem, SQL or command access.
 
-## 0.4.0 — AI Connectivity
+## 0.5.0 — AI Connectivity
 
 Verify compatible clients and authentication, schema discovery, media transfer, status reporting and an end-to-end client workflow. Evaluate MCP as an adapter; do not make the core dependent on one AI vendor.
 
-## 0.5.0 — Joomla Integration
+## 0.6.0 — Joomla Integration
 
 Setup wizard, English and German localization, permission presets, safe media policy configuration, diagnostics, updates and optional hardened worker deployment.
 

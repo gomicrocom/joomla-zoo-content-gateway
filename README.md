@@ -8,9 +8,9 @@ A website administrator should configure access once, then manage everyday conte
 
 ## Project status
 
-Early planning and development. No installable release or public API is available yet. Do not deploy unfinished code to production.
+Development previews are available through GitHub Actions; no stable release or public API is available. Do not deploy unfinished code to production.
 
-The first milestone is an installable, read-only Joomla extension that discovers ZOO applications, item types, elements, categories and relation capabilities. The reference installation is book1.info; development and write tests take place in an isolated environment before production use.
+The 0.1.0-dev.2 preview has passed reference discovery and manual access-denial checks. Isolated lifecycle and data-integrity acceptance remain outstanding. The 0.2.0 development milestone adds access profiles before the import engine. Its first preview stores **inactive profile drafts only**; no ZOO mutation or public API is introduced. The reference installation is book1.info; install and write tests must take place in an isolated environment before production use.
 
 ## Principles
 
@@ -39,6 +39,7 @@ The target reference stack is Joomla 6.2, ZOO 4.1 and PHP 8.3. Compatibility mus
 - [Usability](USABILITY.md)
 - [Contributing](CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)
+- [Access profile preview](docs/profiles/preview.md)
 
 ## License
 

@@ -5,6 +5,7 @@ namespace Gomicrocom\Component\Zoocontentgateway\Administrator\Controller;
 defined('_JEXEC') or die;
 
 use Gomicrocom\Component\Zoocontentgateway\Administrator\Discovery\ZooAdapter;
+use Gomicrocom\Component\Zoocontentgateway\Administrator\Profile\ProfilePage;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Controller\BaseController;
@@ -22,6 +23,10 @@ final class DisplayController extends BaseController
             throw new \RuntimeException(Text::_('JERROR_ALERTNOAUTHOR'), 403);
         }
         $app->setHeader('Cache-Control', 'private, no-store', true);
+        if ($app->getInput()->get->getCmd('view', '') === 'profiles') {
+            (new ProfilePage())->render($app, $user);
+            return $this;
+        }
         $download = $app->getInput()->post->getInt('download', 0) === 1;
         if ($download && !Session::checkToken('post')) {
             throw new \RuntimeException(Text::_('JINVALID_TOKEN'), 403);
