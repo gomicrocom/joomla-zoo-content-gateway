@@ -61,7 +61,7 @@ final class ZooAdapter
                     if (!is_array($config)) {
                         throw new \UnexpectedValueException('Unsupported element metadata shape');
                     }
-                    $fields[] = $normalizer->normalize((string) $elementId, $config, $applicationIds);
+                    $fields[] = $normalizer->normalize((string) $elementId, $config, $applicationIds, sourceApp: $appId);
                 }
                 $types[] = [
                     'alias' => (string) $alias,
