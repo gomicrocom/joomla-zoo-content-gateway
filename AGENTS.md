@@ -2,7 +2,7 @@
 
 Read README.md, ROADMAP.md, ARCHITECTURE.md, SECURITY.md and USABILITY.md before implementing changes.
 
-- The active development milestone is 0.2.0: administrator-only access profiles, with 0.2.0-dev.2 limited to inactive drafts and explicit scope configuration. Discovery remains read-only; no public API, profile activation, or ZOO content mutation. Outstanding 0.1.0 isolated acceptance gates remain required.
+- The active development milestone is 0.2.0: administrator-only access profiles, with 0.2.0-dev.3 limited to inactive drafts, explicit scope configuration and hypothetical access simulation. Discovery remains read-only; no public API, profile activation, or ZOO content mutation. Outstanding 0.1.0 isolated acceptance gates remain required.
 - Do not assume undocumented ZOO element storage or Joomla API behavior; inspect the relevant runtime/source and official documentation. Do not redistribute proprietary vendor code.
 - Keep security, reliability, adaptability and usability equally important. Fail closed on unknown data or authorization.
 - Do not commit credentials, production dumps, private installation configuration or customer content. Use synthetic fixtures.

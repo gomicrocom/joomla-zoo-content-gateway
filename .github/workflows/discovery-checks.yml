@@ -30,6 +30,7 @@ jobs:
           php tests/profile-page-gates.php
           php tests/scope-catalog.php
           php tests/profile-store-scopes.php
+          php tests/policy-simulator.php
       - name: Build development ZIP
         run: python3 tools/build.py
       - uses: actions/upload-artifact@v4

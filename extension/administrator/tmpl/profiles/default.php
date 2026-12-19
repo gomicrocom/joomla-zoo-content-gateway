@@ -5,6 +5,7 @@ defined('_JEXEC') or die;
 use Gomicrocom\Component\Zoocontentgateway\Administrator\Profile\ProfileDraft;
 use Gomicrocom\Component\Zoocontentgateway\Administrator\Profile\ProfilePage;
 use Gomicrocom\Component\Zoocontentgateway\Administrator\Profile\ScopePage;
+use Gomicrocom\Component\Zoocontentgateway\Administrator\Simulation\SimulationPage;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 
@@ -71,6 +72,7 @@ $storageError = $error === 'COM_ZOOCONTENTGATEWAY_PROFILE_STORAGE_ERROR';
                         <th scope="col"><?= $t('PROFILE_INTENTS') ?></th>
                         <th scope="col"><?= $t('SCOPES') ?></th>
                         <th scope="col"><?= $t('PROFILE_REVISION') ?></th>
+                        <th scope="col"><?= $t('SCOPE_ACTIONS') ?></th>
                     </tr></thead>
                     <tbody>
                     <?php foreach ($profiles as $profile): ?>
@@ -85,6 +87,7 @@ $storageError = $error === 'COM_ZOOCONTENTGATEWAY_PROFILE_STORAGE_ERROR';
                             <td><?= count($profile->operations) ?></td>
                             <td><a href="<?= $escape(ScopePage::profileUrl($profile->id)) ?>"><?= $t('SCOPE_CONFIGURE') ?> (<?= count($profile->scopes) ?>)</a></td>
                             <td><?= $profile->revision ?></td>
+                            <td><a class="btn btn-sm btn-secondary" href="<?= $escape(SimulationPage::profileUrl($profile->id)) ?>"><?= $t('SIMULATION') ?></a></td>
                         </tr>
                     <?php endforeach; ?>
                     </tbody>

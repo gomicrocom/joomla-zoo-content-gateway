@@ -4,6 +4,7 @@ defined('_JEXEC') or die;
 
 use Gomicrocom\Component\Zoocontentgateway\Administrator\Profile\ProfilePage;
 use Gomicrocom\Component\Zoocontentgateway\Administrator\Profile\ScopePage;
+use Gomicrocom\Component\Zoocontentgateway\Administrator\Simulation\SimulationPage;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 
@@ -20,6 +21,7 @@ $selectedMedia = $selected === null ? [] : array_column($selected->media, 'relat
     <nav aria-label="<?= $t('NAVIGATION') ?>" class="mb-3 d-flex flex-wrap gap-2">
         <a class="btn btn-secondary" href="<?= $escape(ProfilePage::URL) ?>"><?= $t('PROFILES') ?></a>
         <a class="btn btn-secondary" href="<?= $escape(ProfilePage::URL . '&profile_id=' . $profile->id) ?>"><?= $t('PROFILE_EDIT') ?></a>
+        <a class="btn btn-primary" href="<?= $escape(SimulationPage::profileUrl($profile->id)) ?>"><?= $t('SIMULATION') ?></a>
     </nav>
     <div class="alert alert-info"><?= $t('SCOPE_PREVIEW') ?></div>
     <?php if ($error !== null): ?>

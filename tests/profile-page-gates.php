@@ -27,6 +27,7 @@ namespace {
     define('_JEXEC', 1);
     require __DIR__ . '/../extension/administrator/src/Profile/ProfilePage.php';
     require __DIR__ . '/../extension/administrator/src/Profile/ScopePage.php';
+    require __DIR__ . '/../extension/administrator/src/Simulation/SimulationPage.php';
     use Gomicrocom\Component\Zoocontentgateway\Administrator\Profile\ProfilePage;
     use Joomla\CMS\Session\Session;
 
@@ -46,7 +47,7 @@ namespace {
             };
         }
     }
-    foreach ([new ProfilePage(), new \Gomicrocom\Component\Zoocontentgateway\Administrator\Profile\ScopePage()] as $page) {
+    foreach ([new ProfilePage(), new \Gomicrocom\Component\Zoocontentgateway\Administrator\Profile\ScopePage(), new \Gomicrocom\Component\Zoocontentgateway\Administrator\Simulation\SimulationPage()] as $page) {
     Session::$checks = 0;
     $super = new FakeUser(false, true);
     $denied = static function ($app, $user, int $expected) use ($page): void {
@@ -67,5 +68,5 @@ namespace {
     $denied(new FakeApp('POST'), $super, 403);
     if (Session::$checks !== 1) { throw new \LogicException('Token check missing'); }
     }
-    echo "Profile and scope page denial tests passed\n";
+    echo "Profile, scope and simulation page denial tests passed\n";
 }
