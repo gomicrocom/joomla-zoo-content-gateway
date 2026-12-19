@@ -1,0 +1,24 @@
+# Local environment and private installation data
+.env
+.env.*
+!.env.example
+/local/
+/private/
+/incoming/
+/processed/
+/reports/
+/quarantine/
+*.sql
+*.sql.gz
+*.log
+*.pem
+*.key
+# Dependencies and build output
+/vendor/
+/node_modules/
+/build/
+/dist/
+.phpunit.result.cache
+/.idea/
+/.vscode/
+.DS_Store
